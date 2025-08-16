@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Mini Portfolio</title>
+  <meta name="description" content="A short, single-file portfolio." />
+  <style>
+    :root {
+      --bg: #0b1020; /* deep navy */
+      --card: #111833; 
+      --text: #e7ecff;
+      --muted: #a7b0d4;
+      --accent: #7aa2ff;
+      --ring: rgba(122,162,255,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 800px at 20% -10%, #14204b 0%, rgba(20,32,75,0) 60%), var(--bg);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+    header {
+      display: grid; gap: 16px; grid-template-columns: 1fr auto; align-items: center; padding: 18px 0 6px; position: sticky; top: 0; backdrop-filter: blur(8px);
+      background: linear-gradient(to bottom, rgba(11,16,32,0.8), rgba(11,16,32,0)); z-index: 10;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-weight: 600; }
+    nav a:hover { color: var(--text); }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid #2a356b; border-radius: 999px; background: #0f1a3e; color: var(--muted); font-size: 12px; }
+    .hero { display:grid; gap: 18px; grid-template-columns: 1.2fr .8fr; align-items: center; padding: 48px 0; }
+    .hero h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.15; margin: 8px 0; }
+    .hero p { color: var(--muted); margin: 0; }
+    .avatar { width: 120px; height: 120px; border-radius: 20px; background: linear-gradient(145deg, #1a2758, #0d1430); border: 1px solid #2b3a78; box-shadow: 0 10px 30px rgba(0,0,0,.25), 0 0 0 8px var(--ring); display:grid; place-items:center; font-size: 48px; }
+    .cta { display:flex; gap:10px; margin-top: 16px; }
+    .btn { padding: 10px 14px; border-radius: 12px; border: 1px solid #33407a; background: #111a3a; color: var(--text); text-decoration: none; font-weight: 700; }
+    .btn:hover { background:#0e1630; }
+    .btn.primary { background: linear-gradient(180deg, #7aa2ff, #5f86ff); color: #0a0f24; border: none; }
+    .grid { display:grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)); border: 1px solid #29346a; padding: 16px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    .muted { color: var(--muted); }
+    section { padding: 32px 0; }
+    h2 { font-size: 22px; margin: 0 0 10px; }
+    ul { margin: 0; padding-left: 18px; }
+    footer { padding: 26px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+    /* responsive */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">🚀 <span>Portfolio</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <h1>Hi, I'm <span style="color:var(--accent)">Your Name</span> — Developer</h1>
+        <p>Building clean, fast web experiences. I enjoy JavaScript, Python, and cloud tools.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:end">
+        <div class="avatar" aria-label="profile picture">👩‍💻</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="card">
+        <p class="muted" style="margin:0">I’m a software enthusiast focused on simple UI, reliable APIs, and helpful automation. Currently learning data structures and deploying side‑projects.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card" style="grid-column: span 4;">
+          <strong>Languages</strong>
+          <ul class="muted">
+            <li>HTML, CSS, JavaScript</li>
+            <li>Python (Pandas, Flask)</li>
+            <li>C basics</li>
+          </ul
